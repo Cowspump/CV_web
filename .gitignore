@@ -7,3 +7,5 @@ dist/
 playwright-report/
 test-results/
 *.local
+
+src/data/leetcode.build.json

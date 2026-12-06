@@ -2,6 +2,8 @@ import { Link } from 'react-router'
 import { useLocale } from '../i18n'
 import { MarqueeAlongSvgPath } from '../components/ui/marquee-along-svg-path'
 
+import { LeetCode } from '../components/LeetCode'
+
 const technologies = ['Unity', 'C#', 'Python', 'FastAPI', 'C++', 'React', 'JavaScript', '21st.dev', 'Cursor', 'Claude', 'Codex', 'PostgreSQL', 'Docker', 'Git']
 const wave = 'M -350 140 C -70 290 90 10 300 80 S 620 240 830 140 S 1130 10 1510 130'
 
@@ -30,5 +32,6 @@ export function Home() {
       <h2>{t('tech')}</h2>
       <MarqueeAlongSvgPath items={technologies} path={wave} draggable slowdownOnHover />
     </section>
+    <LeetCode />
   </article>
 }

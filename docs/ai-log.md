@@ -11,3 +11,6 @@ Codex used the design skill's name-led layout, built an interactive keycap linki
 
 ## 2026-12-06 · Phase 3 · Portfolio content
 Codex added localized education, projects, contact and privacy pages with editable profile and link data. Missing owner details are pending publication. The contact page uses mailto when an address is supplied. Lint, two unit tests and the build passed.
+
+## 2026-12-06 · Phase 4 · LeetCode
+Codex queried the public endpoint successfully and committed a verified fallback snapshot. The build writes an ignored refresh file, and the client includes the data in its static bundle. Unknown annual unique-solve counts use a dated manual field because submission counts include repeat attempts. Lint, three unit tests and the build passed.

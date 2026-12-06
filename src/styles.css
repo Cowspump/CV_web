@@ -93,3 +93,19 @@ p { max-width: 65ch; }
 .featured-project h2 { font-size: clamp(2.5rem, 9vw, 7rem); }
 .project-role { font-weight: 750; margin-bottom: 1rem; }
 @media (max-width: 400px) { .data-list { grid-template-columns: minmax(6rem, 1fr) minmax(0, 1.5fr); } }
+
+.leetcode { margin-top: clamp(3rem, 8vw, 7rem); }
+.metric-row { display: flex; flex-wrap: wrap; gap: 1rem clamp(1.25rem, 5vw, 3rem); margin-block: 1.25rem; font-variant-numeric: tabular-nums; }
+.metric-row dt { color: var(--muted); }
+.metric-row dd { font-size: clamp(1.3rem, 3vw, 2rem); font-weight: 750; }
+.activity { background: var(--surface); padding: clamp(.75rem, 3vw, 1.5rem); margin-block: 1rem; }
+.activity figcaption { font-weight: 700; }
+.activity-scroll { overflow-x: auto; padding-block: .75rem; }
+.activity-scroll svg { width: 100%; min-width: 570px; }
+.heat { fill: color-mix(in srgb, var(--ink), var(--surface) 88%); }
+.heat-1 { fill: color-mix(in srgb, var(--accent), var(--surface) 72%); }
+.heat-2 { fill: color-mix(in srgb, var(--accent), var(--surface) 48%); }
+.heat-3 { fill: color-mix(in srgb, var(--accent), var(--surface) 25%); }
+.heat-4 { fill: var(--accent); }
+.daily-list { columns: 10rem; margin-top: .75rem; }
+.text-link { color: var(--accent); text-decoration: underline; }
