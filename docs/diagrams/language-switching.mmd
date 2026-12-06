@@ -1,0 +1,15 @@
+sequenceDiagram
+    actor Visitor
+    participant Switcher as Language switcher
+    participant Router as BrowserRouter
+    participant Locale as LocaleProvider
+    participant Store as localStorage
+    participant DOM as Document metadata
+    Router->>Locale: Read pathname, query and hash
+    Locale->>Store: Read saved language as fallback
+    Visitor->>Switcher: Select a language
+    Switcher->>Router: Replace only the lang search parameter
+    Router->>Locale: Publish the new location
+    Locale->>Store: Save resolved language
+    Locale->>DOM: Set html lang
+    Locale->>DOM: Render localized route, title and description

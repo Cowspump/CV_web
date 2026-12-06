@@ -96,8 +96,10 @@ function Trainer({ lang }: { lang: Language }) {
     setRun({ typed: value, start: run.start ?? Date.now(), attempts: run.attempts + 1, errors: run.errors + Number(!correct) })
   }
 
-  const lineStart = Math.floor(run.typed.length / 36) * 36
-  const visibleText = target.slice(lineStart, lineStart + 108)
+  const boundary = Math.floor(run.typed.length / 45) * 45
+  const lineStart = boundary ? target.lastIndexOf(' ', boundary - 1) + 1 : 0
+  const lineEnd = target.indexOf(' ', lineStart + 98)
+  const visibleText = target.slice(lineStart, lineEnd === -1 ? undefined : lineEnd)
 
   return <section>
     <p>{t('typingIntro')}</p>

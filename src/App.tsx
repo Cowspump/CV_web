@@ -1,4 +1,4 @@
-import { lazy, Suspense, useLayoutEffect, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router'
 import { LanguageSwitcher, useLocale, type MessageKey } from './i18n'
 import { Home } from './pages/Home'
@@ -9,9 +9,9 @@ const navigation = [
   ['/', 'home'], ['/about', 'about'], ['/projects', 'projects'], ['/typing', 'typing'], ['/contact', 'contact'],
 ] as const
 
-export function Page({ title, children }: { title: MessageKey; children?: ReactNode }) {
+export function Page({ title, children, compact }: { title: MessageKey; children?: ReactNode; compact?: boolean }) {
   const { t } = useLocale()
-  return <article className="page"><h1>{t(title)}</h1>{children}</article>
+  return <article className={cn("page", compact && "page-compact")}><h1>{t(title)}</h1>{children}</article>
 }
 
 const Typing = lazy(() => import('./pages/Typing'))
@@ -21,6 +21,7 @@ const contents = { about: AboutContent, projects: ProjectsContent, contact: Cont
 export function App() {
   const { t } = useLocale()
   const { pathname, hash } = useLocation()
+  const previousPath = useRef(pathname)
   const [theme, setTheme] = useState(() => readPreference('portfolio-theme') === 'light' ? 'light' : 'dark')
   const section = [...navigation, ['/privacy', 'privacy'] as const].find(([path]) => path === pathname.replace(/\/$/, '') || path === pathname)?.[1] ?? 'missing'
   const description = section === 'home' ? t('bio') : `${t(section)} · ${t('name')} · ${t('role')}`
@@ -36,6 +37,10 @@ export function App() {
   }, [theme])
 
   useLayoutEffect(() => {
+    if (previousPath.current !== pathname) {
+      document.getElementById('main')?.focus({ preventScroll: true })
+      previousPath.current = pathname
+    }
     if (!hash) window.scrollTo(0, 0)
     else document.getElementById(hash.slice(1))?.scrollIntoView()
   }, [pathname, hash])
@@ -44,20 +49,20 @@ export function App() {
     <a className="skip" href="#main">{t('skip')}</a>
     <header className="site-header">
       <Link className="wordmark" to="/">{t('name')}<span>.</span></Link>
-      <nav aria-label={t('home')}>
+      <nav aria-label={t('navigation')}>
         {navigation.map(([path, label]) => <NavLink className={({ isActive }) => cn(isActive && 'current')} key={path} end to={path}>{t(label)}</NavLink>)}
       </nav>
       <div className="preferences">
         <LanguageSwitcher />
         <button type="button" aria-label={t('theme')} onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
-          <span aria-hidden="true">{theme === 'dark' ? '☼' : '◐'}</span>
+          <span className="theme-icon" aria-hidden="true" />
         </button>
       </div>
     </header>
     <main id="main" tabIndex={-1}>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/typing" element={<Page title="typing"><Suspense fallback={<p role="status">{t('loading')}</p>}><Typing /></Suspense></Page>} />
+        <Route path="/typing" element={<Page title="typing" compact><Suspense fallback={<p role="status">{t('loading')}</p>}><Typing /></Suspense></Page>} />
         {Object.entries(contents).map(([path, Content]) => <Route key={path} path={`/${path}`} element={<Page title={path as keyof typeof contents}><Content /></Page>} />)}
         <Route path="*" element={<Page title="missing"><Link to="/">{t('back')}</Link></Page>} />
       </Routes>

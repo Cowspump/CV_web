@@ -12,7 +12,6 @@ export function Home() {
   return <article className="page home-page">
     <section className="hero">
       <div className="hero-name">
-        <p>{t('location')}</p>
         <h1>{t('name')}<span>.</span></h1>
       </div>
       <Link className="hero-key" to="/typing">
@@ -22,6 +21,7 @@ export function Home() {
       <div className="hero-intro">
         <h2>{t('role')}</h2>
         <p>{t('bio')}</p>
+        <p className="hero-location">{t('location')}</p>
         <div className="actions">
           <Link className="primary" to="/projects">{t('projects')} <span aria-hidden="true">↗</span></Link>
           <Link className="secondary" to="/contact">{t('contact')}</Link>

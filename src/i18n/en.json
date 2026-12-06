@@ -13,7 +13,7 @@
   "name": "Alikhan",
   "location": "Kazakhstan · KBTU",
   "role": "Full-stack developer",
-  "bio": "I study at KBTU and lead and develop TeleRemont.",
+  "bio": "I’m a KBTU student and the CEO and developer of TeleRemont.",
   "tech": "Technologies and tools",
   "open": "Open project",
   "pending": "Details pending publication.",
@@ -52,5 +52,11 @@
   "monkey": "My Monkeytype record",
   "completed": "Tests completed",
   "loading": "Loading…",
-  "keyboard": "Keyboard"
+  "keyboard": "Keyboard",
+  "pause": "Pause motion",
+  "resume": "Resume motion",
+  "navigation": "Main navigation",
+  "less": "Less",
+  "more": "More",
+  "daily": "Submissions by day"
 }

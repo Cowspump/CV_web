@@ -17,3 +17,6 @@ Codex queried the public endpoint successfully and committed a verified fallback
 
 ## 2026-12-06 · Phase 5 · Typing lab
 Codex built a localized timer, scoring, device-local records, the 2D keyboard, and a lazy fiber/drei scene. It added the manual Monkeytype snapshot and used the Unicode CLDR Windows Kazakh layout to check legends. Lint, five unit tests and the build passed. Vite flagged the lazy Three.js chunk size.
+
+## 2026-12-06 · Phase 6 · Verification and handoff
+Codex ran Chromium, Playwright, Lighthouse, ESLint, Vitest and npm audit for the final quality pass. A desktop browser test initially inherited reduced motion and showed the 2D fallback. The 3D test now sets its own motion preference. Screenshot review exposed undersized key legends, so the scene now draws them on small local textures and uses a closer camera. The marquee gained a pause button and dropped about 29 kB of initial compressed JavaScript. The heatmap gained month labels, a legend and on-demand text entries. The fallback was exercised with a simulated failed fetch. Lint, 5 unit checks, 8 browser checks and the static build passed, and the dependency audit reported zero vulnerabilities. The Vercel checklist, original prompt, requirements, traceability and Mermaid diagrams are included. The 3D chunk-size warning and remaining visual inspector notes are recorded in traceability.

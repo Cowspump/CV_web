@@ -1,0 +1,17 @@
+flowchart TD
+    Host[Vercel static assets and SPA rewrite] --> Router[BrowserRouter]
+    Router --> Locale[LocaleProvider]
+    JSON[KK, RU and EN dictionaries] --> Locale
+    Locale --> App[App layout and routes]
+    App --> Home[Home]
+    App --> Portfolio[About, Projects, Contact, Privacy, 404]
+    App --> Typing[Typing lab]
+    Home --> Marquee[SVG path marquee]
+    Home --> Activity[LeetCode SVG and accessible daily entries]
+    GraphQL[Public LeetCode GraphQL] --> Script[Build-time fetch]
+    Script --> Snapshot[Bundled snapshot with committed fallback]
+    Snapshot --> Activity
+    Profile[Editable portfolio data] --> Portfolio
+    Typing --> Keyboard[2D keyboard]
+    Keyboard -. lazy WebGL .-> Three[Fiber and drei]
+    Typing --> Records[Local best and manual Monkeytype stats]
