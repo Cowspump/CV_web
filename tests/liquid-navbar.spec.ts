@@ -1,0 +1,41 @@
+import { expect, test } from '@playwright/test'
+
+test('Waterline follows the route and keeps navigation usable with reduced motion', async ({ page }) => {
+  await page.goto('/projects?lang=en')
+  const nav = page.getByRole('navigation', { name: 'Main navigation' })
+  const projects = nav.getByRole('link', { name: 'Projects' })
+  await expect(projects).toHaveAttribute('aria-current', 'page')
+  await expect(nav).toHaveAttribute('data-gl', 'off')
+  await expect(nav.locator('.nimbus-drop')).toBeVisible()
+  await expect(page.locator('#work img')).toHaveAttribute('src', '/illustrations/teleremont.svg')
+  await expect(page.locator('#studyhub img')).toHaveAttribute('src', '/illustrations/studyhub.svg')
+  await projects.focus()
+  await projects.press('ArrowRight')
+  const typing = nav.getByRole('link', { name: 'Typing test' })
+  await expect(typing).toBeFocused()
+  await typing.press('Enter')
+  await expect(typing).toHaveAttribute('aria-current', 'page')
+  await expect(page).toHaveURL(/\/typing$/)
+  await page.goBack()
+  await expect(projects).toHaveAttribute('aria-current', 'page')
+})
+
+test('the shader uses a CSS drop after losing its WebGL context', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'The desktop browser exercises the WebGL context lifecycle')
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  const supported = await page.evaluate(() => {
+    const gl = document.createElement('canvas').getContext('webgl')
+    return Boolean(gl?.getExtension('WEBGL_lose_context'))
+  })
+  test.skip(!supported, 'WebGL context loss extension is unavailable')
+  await page.goto('/about?lang=en')
+  const nav = page.getByRole('navigation', { name: 'Main navigation' })
+  await expect(nav).toHaveAttribute('data-gl', 'on')
+  await nav.locator('canvas').evaluate(canvas => {
+    (canvas as HTMLCanvasElement).getContext('webgl')?.getExtension('WEBGL_lose_context')?.loseContext()
+  })
+  await expect(nav).toHaveAttribute('data-gl', 'off')
+  await expect(nav.locator('.nimbus-drop')).toBeVisible()
+  await nav.getByRole('link', { name: 'Projects' }).click()
+  await expect(nav.getByRole('link', { name: 'Projects' })).toHaveAttribute('aria-current', 'page')
+})

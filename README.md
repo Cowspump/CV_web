@@ -51,6 +51,8 @@ ThreeUI Community source and photographs use the MIT license. Lexend uses SIL OF
 
 The typing UI and fallback hero are original to this repository. The technology marquee adapts the React/Motion source supplied by the portfolio owner and uses original inline SVG pictograms. No components were taken from 21st.dev and no brand logos are bundled. The Kazakh key arrangement follows the public [Unicode CLDR Windows Kazakh layout](https://www.unicode.org/cldr/cldr-aux/charts/30/keyboards/layouts/kk.html). Runtime and tooling package licenses are available in the installed packages.
 
+The persistent menu adapts the Nimbus UI Waterline source supplied by the owner, originally credited to Guglielmo Giannattasio. The project SVGs are original editorial illustrations and are also applied to the local Sylva document at runtime. Manrope is self-hosted and licensed under [SIL OFL 1.1](docs/third-party/manrope-OFL.txt).
+
 Usable visual previews of the Urja Srivastava and Sen references were unavailable during the initial implementation. Oryzo was used as inspiration for an oversized interactive hero element.
 
 See [requirements](docs/requirements.md), [traceability](docs/traceability.md), and the [phase log](docs/ai-log.md) for evidence and remaining verification.

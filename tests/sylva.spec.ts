@@ -27,6 +27,8 @@ test('Living Green renders locally and routes its localized native controls', as
   expect((bounds?.y ?? 0) + (bounds?.height ?? 0)).toBeCloseTo(viewport.height, 0)
   await expect(scene.getByRole('heading', { level: 1 })).toContainText('Moldabayev', { timeout: 20_000 })
   await expect(scene.locator('canvas#scene')).toBeVisible()
+  await expect(scene.locator('.card--about img')).toHaveAttribute('src', '/illustrations/studyhub.svg')
+  await expect(scene.locator('.card--stove img')).toHaveAttribute('src', '/illustrations/teleremont.svg')
   const image = await page.request.get('/landing-pages/inner-green-assets/card-ethos.jpg')
   expect(image.headers()['content-type']).toContain('image/jpeg')
   expect((await image.body()).byteLength).toBe(316720)

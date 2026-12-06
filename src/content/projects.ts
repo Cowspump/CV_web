@@ -1,7 +1,11 @@
+import type { MessageKey } from '../i18n'
 import type { Localized } from './profile'
 
 interface Project {
+  id: string
   name: string
+  illustration: string
+  alt: MessageKey
   role: Localized
   description: Localized
   stack: string[]
@@ -10,7 +14,10 @@ interface Project {
 
 export const projects: Project[] = [
   {
+    id: 'work',
     name: 'TeleRemont',
+    illustration: '/illustrations/teleremont.svg',
+    alt: 'teleremontArt',
     role: { kk: 'Негізін қалаушы және әзірлеуші', ru: 'Основатель и разработчик', en: 'Founder and developer' },
     description: {
       kk: 'Қазақстандағы жөндеу орталықтарына тапсырыстарды, клиенттерді және жөндеу мәртебелерін басқаруға арналған CRM жүйесін жасадым. Кейін өнімді саттым.',
@@ -21,7 +28,10 @@ export const projects: Project[] = [
     links: ['https://teleremont.online'],
   },
   {
+    id: 'studyhub',
     name: 'StudyHub AI',
+    illustration: '/illustrations/studyhub.svg',
+    alt: 'studyhubArt',
     role: { kk: 'Бэкенд және AI әзірлеушісі', ru: 'Бэкенд- и ИИ-разработчик', en: 'Backend and AI developer' },
     description: {
       kk: 'Үй тапсырмасын автоматты түрде тексеріп, оқушыларға кері байланыс беретін платформа әзірледім. API, аутентификация, дерекқор және LLM интеграциясын іске асырдым.',

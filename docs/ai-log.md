@@ -31,3 +31,6 @@ The user requested a full-screen hero and continually usable navigation. Codex m
 
 ## 2026-12-06 · Public contacts and technology marquee
 The owner supplied a public email, LinkedIn profile, and React/Motion marquee source. Codex wired the contact links, lifted the per-item hooks into a child component, applied the dynamic CSS properties without hooks in loops, and replaced random path IDs with React IDs. The technology chips use original inline SVGs. The existing pause, drag and reduced-motion behavior is retained. Chromium screenshots of the animated row were reviewed at widths of 1440 px and 390 px.
+
+## 2026-12-06 · Waterline navigation and editorial project artwork
+The owner supplied Nimbus UI Waterline and asked for refreshed typography and project visuals with Awwwards as a reference. Codex reused the supplied shader and icon motion, connected the menu to the app router, and kept native links, a CSS drop, reduced motion, visibility checks and context-loss handling. The project pages and Sylva cards now share original TeleRemont and StudyHub illustrations. Manrope is self-hosted and the page introductions were revised in three languages. Chromium rendered the updates at 390, 768 and 1440 px. The visual inspector excludes SVG artwork from its photography count, and the published site uses the requested illustrations.

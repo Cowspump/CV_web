@@ -2,5 +2,5 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/((?!(?:assets|landing-pages)/).*)", "destination": "/index.html" }]
+  "rewrites": [{ "source": "/((?!(?:assets|landing-pages|illustrations)/).*)", "destination": "/index.html" }]
 }

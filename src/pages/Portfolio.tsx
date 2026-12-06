@@ -37,16 +37,20 @@ export function AboutContent() {
 
 export function ProjectsContent() {
   const { lang, t } = useLocale()
-  return <div className="editorial">{projects.map((project, index) => <section key={project.name}
-    className={index === 0 ? 'featured-project' : undefined} id={index === 0 ? 'work' : undefined}>
-    <h2>{project.name}</h2>
-    <p className="project-role">{project.role[lang]}</p>
-    <p>{project.description[lang]}</p>
-    <dl className="data-list"><dt>{t('stack')}</dt><dd>{project.stack.join(' · ') || t('pending')}</dd></dl>
-    <div className="actions">{project.links.map(link => {
-      const url = publicUrl(link)
-      return url && <a key={url} className="primary" href={url}>{t('open')} <span aria-hidden="true">↗</span></a>
-    })}</div>
+  return <div className="project-list">{projects.map(project => <section key={project.id} className="project-feature" id={project.id}>
+    <figure className="project-visual">
+      <img src={project.illustration} alt={t(project.alt)} width="840" height="520" loading="lazy" />
+    </figure>
+    <div className="project-copy">
+      <h2>{project.name}</h2>
+      <p className="project-role">{project.role[lang]}</p>
+      <p>{project.description[lang]}</p>
+      <dl className="data-list"><dt>{t('stack')}</dt><dd>{project.stack.join(' · ') || t('pending')}</dd></dl>
+      <div className="actions">{project.links.map(link => {
+        const url = publicUrl(link)
+        return url && <a key={url} className="primary" href={url}>{t('open')} <span aria-hidden="true">↗</span></a>
+      })}</div>
+    </div>
   </section>)}</div>
 }
 

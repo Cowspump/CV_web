@@ -34,3 +34,7 @@ The Vercel configuration and deployment checklist are present. A live Vercel dep
 ## Sylva update
 
 All ten requested SHA-256 checks match the registered source. Chromium screenshots were reviewed at 1440 px and 390 px. The scene smoke test enables WebGL and uses the authored `blades` parameter at lower density for software rendering. It checks the local HTML path, JPEG delivery, a rendered WebGL frame, Kazakh copy after switching languages, and keyboard navigation from the native hero button to Projects. The deployed scene uses its authored density. The Lighthouse table above predates the Sylva integration.
+
+## Waterline update
+
+The navbar smoke test covers the route-selected state, browser back, keyboard focus and the reduced-motion fallback at desktop and mobile widths. A desktop WebGL test forces context loss and confirms the CSS drop and links remain available. The Sylva test checks the two project illustration URLs in the local document, and the Projects test checks the same assets outside it.

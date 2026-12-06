@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom'
 import { useNavigate } from 'react-router'
 import { SylvaHero as PublishedSylvaHero } from '@designcodeio/threeui/components/SylvaHero'
 import '@designcodeio/threeui/style.css'
+import { projects } from '../content/projects'
 import { useLocale, type MessageKey } from '../i18n'
 
 // The pinned Community wrapper serves Living Green as its only Sylva variant.
@@ -15,7 +16,7 @@ const controls: [selector: string, label: MessageKey, destination: string][] = [
   ['.dock-item:nth-child(3)', 'about', '/about'],
   ['.dock-item:nth-child(4)', 'projects', '/projects'],
   ['.dock-item--enter', 'contact', '/contact'],
-  ['.knob--about', 'about', '/about'],
+  ['.knob--about', 'open', '/projects#studyhub'],
   ['.card--stove .knob', 'projects', '/projects#work'],
   ['.liquid-button--explore', 'projects', '/projects'],
   ['.liquid-button--play', 'typing', '/typing'],
@@ -27,8 +28,7 @@ const copy: [selector: string, key: MessageKey][] = [
   ['.headline span:nth-child(2) i', 'lastName'],
   ['.lede', 'bio'],
   ['.ghost', 'firstName'],
-  ['.card--about .label', 'education'],
-  ['.card--about h2', 'location'],
+  ['.card--about .label', 'projects'],
   ['.card--stove .label', 'projects'],
   ['.stat--a dt', 'focusArea'],
   ['.stat--a dd', 'backendAi'],
@@ -75,10 +75,15 @@ export default function SylvaPortfolioHero({ fallback }: { fallback: ReactNode }
       const element = doc.querySelector(selector)
       if (element) element.textContent = t(key)
     }
-    const projectTitle = doc.querySelector('.card--stove h2')
-    if (projectTitle) projectTitle.textContent = 'TeleRemont'
-    doc.querySelector('.card--about img')?.setAttribute('alt', t('mossAlt'))
-    doc.querySelector('.card--stove img')?.setAttribute('alt', t('groveAlt'))
+    for (const [selector, project] of [['.card--about', projects[1]], ['.card--stove', projects[0]]] as const) {
+      const title = doc.querySelector(`${selector} h2`)
+      const image = doc.querySelector<HTMLImageElement>(`${selector} img`)
+      if (title) title.textContent = project.name
+      if (image) {
+        if (image.getAttribute('src') !== project.illustration) image.src = project.illustration
+        image.alt = t(project.alt)
+      }
+    }
 
     for (const [selector, label, destination] of controls) {
       const element = doc.querySelector(selector)

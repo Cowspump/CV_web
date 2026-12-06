@@ -65,6 +65,10 @@ test('typing scores mistakes, shows a result, and persists the best', async ({ p
 test('the marquee can be paused and dragged', async ({ page, isMobile }) => {
   test.skip(isMobile, 'Drag is verified with a desktop pointer')
   await page.emulateMedia({ reducedMotion: 'no-preference' })
+  // The Sylva suite checks the 3D renderer separately from the marquee.
+  await page.route('**/landing-pages/inner-green-3d.html', route => route.fulfill({
+    contentType: 'text/html', body: '<p>WebGL unavailable</p>',
+  }))
   await page.goto('/?lang=en')
   await page.getByRole('button', { name: 'Pause motion' }).click()
   const stream = page.locator('.svg-marquee')
@@ -94,10 +98,10 @@ test('the 3D keyboard loads only in the desktop typing lab', async ({ browser, i
     test.skip(!webgl, 'Browser has no WebGL2 context')
     const requested: string[] = []
     page.on('request', request => requested.push(request.url()))
-    await page.goto('http://127.0.0.1:4173/?lang=en')
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Alikhan')
+    await page.goto('http://127.0.0.1:4173/about?lang=en')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('About')
     expect(requested.some(url => url.includes('/Keyboard3D-'))).toBe(false)
-    await page.getByRole('main').getByRole('link', { name: 'Typing test' }).click()
+    await page.getByRole('navigation').getByRole('link', { name: 'Typing test' }).click()
     const canvas = page.getByRole('img', { name: 'Keyboard' }).locator('canvas')
     await expect(canvas).toBeVisible()
     expect(requested.some(url => url.includes('/Keyboard3D-'))).toBe(true)

@@ -1,17 +1,30 @@
 import { lazy, Suspense, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { Link, NavLink, Route, Routes, useLocation } from 'react-router'
+import { Link, Route, Routes, useLocation } from 'react-router'
 import { LanguageSwitcher, useLocale, type MessageKey } from './i18n'
+import { LiquidNavbar, NimbusIcons } from './components/liquid-navbar/LiquidNavbar'
 import { Home } from './pages/Home'
 import { AboutContent, ContactContent, PrivacyContent, ProjectsContent } from './pages/Portfolio'
 import { cn, readPreference, writePreference } from './lib/utils'
 
 const navigation = [
-  ['/', 'home'], ['/about', 'about'], ['/projects', 'projects'], ['/typing', 'typing'], ['/contact', 'contact'],
+  ['/', 'home', NimbusIcons.home, 'glow'],
+  ['/about', 'about', NimbusIcons.globe, 'spin'],
+  ['/projects', 'projects', NimbusIcons.work, 'pop'],
+  ['/typing', 'typing', NimbusIcons.typing, 'wave'],
+  ['/contact', 'contact', NimbusIcons.plane, 'plane'],
 ] as const
+
+const pageLeads = {
+  about: 'aboutLead', projects: 'projectsLead', contact: 'contactLead',
+} as const
 
 export function Page({ title, children, compact }: { title: MessageKey; children?: ReactNode; compact?: boolean }) {
   const { t } = useLocale()
-  return <article className={cn("page", compact && "page-compact")}><h1>{t(title)}</h1>{children}</article>
+  const lead = pageLeads[title as keyof typeof pageLeads]
+  return <article className={cn('page', compact && 'page-compact')}>
+    <header className="page-heading" key={title}><h1>{t(title)}</h1>{lead && <p>{t(lead)}</p>}</header>
+    {children}
+  </article>
 }
 
 const Typing = lazy(() => import('./pages/Typing'))
@@ -23,8 +36,9 @@ export function App() {
   const { pathname, hash } = useLocation()
   const previousPath = useRef(pathname)
   const headerRef = useRef<HTMLElement>(null)
-  const [theme, setTheme] = useState(() => readPreference('portfolio-theme') === 'light' ? 'light' : 'dark')
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => readPreference('portfolio-theme') === 'light' ? 'light' : 'dark')
   const section = [...navigation, ['/privacy', 'privacy'] as const].find(([path]) => path === pathname.replace(/\/$/, '') || path === pathname)?.[1] ?? 'missing'
+  const activeNav = navigation.findIndex(([, label]) => label === section)
   const description = section === 'home' ? t('bio') : `${t(section)} · ${t('name')} · ${t('role')}`
 
   useLayoutEffect(() => {
@@ -65,9 +79,8 @@ export function App() {
     <header className="site-header-shell" ref={headerRef}>
       <div className="site-header">
         <Link className="wordmark" to="/">{t('name')}<span>.</span></Link>
-        <nav aria-label={t('navigation')}>
-          {navigation.map(([path, label]) => <NavLink className={({ isActive }) => cn(isActive && 'current')} key={path} end to={path}>{t(label)}</NavLink>)}
-        </nav>
+        <LiquidNavbar label={t('navigation')} tone={theme} active={activeNav}
+          items={navigation.map(([href, label, icon, fx]) => ({ href, label: t(label), icon, fx }))} />
         <div className="preferences">
           <LanguageSwitcher />
           <button type="button" aria-label={t('theme')} onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
