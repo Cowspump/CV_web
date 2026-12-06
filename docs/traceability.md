@@ -30,3 +30,7 @@ Verified locally on 2026-12-06 with Node 24 and the production Vite build.
 | Typing with 2D mobile fallback | 100 | 99 |
 
 The Vercel configuration and deployment checklist are present. A live Vercel deployment and testing on a physical phone remain pending. The Vite bundle warning concerns the lazy 3D entry, about 248 kB compressed. The visual inspector still flags the label-above-value chart metrics, the intentionally asymmetric hero, and the absence of photography. The charts and keyboard were inspected in Chromium.
+
+## Sylva update
+
+All ten requested SHA-256 checks match the registered source. Chromium screenshots were reviewed at 1440 px and 390 px. The scene smoke test enables WebGL and uses the authored `blades` parameter at lower density for software rendering. It checks the local HTML path, JPEG delivery, a rendered WebGL frame, Kazakh copy after switching languages, and keyboard navigation from the native hero button to Projects. The deployed scene uses its authored density. The Lighthouse table above predates the Sylva integration.

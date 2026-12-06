@@ -1,16 +1,20 @@
+import { lazy, Suspense } from 'react'
+import { useReducedMotion } from 'motion/react'
 import { Link } from 'react-router'
 import { useLocale } from '../i18n'
 import { MarqueeAlongSvgPath } from '../components/ui/marquee-along-svg-path'
 
 import { LeetCode } from '../components/LeetCode'
 
+const SylvaPortfolioHero = lazy(() => import('../components/SylvaPortfolioHero'))
+
 const technologies = ['Unity', 'C#', 'Python', 'FastAPI', 'C++', 'React', 'JavaScript', '21st.dev', 'Cursor', 'Claude', 'Codex', 'PostgreSQL', 'Docker', 'Git']
 const wave = 'M -350 140 C -70 290 90 10 300 80 S 620 240 830 140 S 1130 10 1510 130'
 
 export function Home() {
   const { t } = useLocale()
-  return <article className="page home-page">
-    <section className="hero">
+  const reduce = useReducedMotion()
+  const fallback = <section className="hero home-fallback">
       <div className="hero-name">
         <h1>{t('name')}<span>.</span></h1>
       </div>
@@ -28,7 +32,9 @@ export function Home() {
         </div>
       </div>
     </section>
-    <section id="tech" className="technology">
+  return <article className="page home-page">
+    {reduce ? fallback : <Suspense fallback={fallback}><SylvaPortfolioHero fallback={fallback} /></Suspense>}
+    <section id="tech" className="technology" tabIndex={-1}>
       <h2>{t('tech')}</h2>
       <MarqueeAlongSvgPath items={technologies} path={wave} draggable slowdownOnHover />
     </section>

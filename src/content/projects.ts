@@ -8,18 +8,27 @@ interface Project {
   links: string[]
 }
 
-export const projects: Project[] = [{
-  name: 'TeleRemont',
-  role: {
-    kk: 'Бас директор және әзірлеуші',
-    ru: 'Генеральный директор и разработчик',
-    en: 'CEO and developer',
+export const projects: Project[] = [
+  {
+    name: 'TeleRemont',
+    role: { kk: 'Негізін қалаушы және әзірлеуші', ru: 'Основатель и разработчик', en: 'Founder and developer' },
+    description: {
+      kk: 'Қазақстандағы жөндеу орталықтарына тапсырыстарды, клиенттерді және жөндеу мәртебелерін басқаруға арналған CRM жүйесін жасадым. Кейін өнімді саттым.',
+      ru: 'Создал CRM для управления заказами, клиентами и статусами ремонта в сервисных центрах Казахстана. Позже продал продукт.',
+      en: 'Built a CRM for repair centers in Kazakhstan to manage orders, customers, and repair statuses. I later sold the product.',
+    },
+    stack: ['FastAPI', 'PostgreSQL', 'React'],
+    links: ['https://teleremont.online'],
   },
-  description: {
-    kk: 'TeleRemont — Қазақстандағы телефон жөндеу шеберлері мен клиенттерін байланыстыратын платформа. CRM клиенттермен жұмысты басқаруға арналған.',
-    ru: 'TeleRemont связывает клиентов с мастерами по ремонту телефонов в Казахстане. CRM помогает управлять работой с клиентами.',
-    en: 'TeleRemont connects phone-repair customers with technicians in Kazakhstan. Its CRM supports client management.',
+  {
+    name: 'StudyHub AI',
+    role: { kk: 'Бэкенд және AI әзірлеушісі', ru: 'Бэкенд- и ИИ-разработчик', en: 'Backend and AI developer' },
+    description: {
+      kk: 'Үй тапсырмасын автоматты түрде тексеріп, оқушыларға кері байланыс беретін платформа әзірледім. API, аутентификация, дерекқор және LLM интеграциясын іске асырдым.',
+      ru: 'Разработал платформу для автоматической проверки домашних заданий и обратной связи ученикам. Реализовал API, аутентификацию, схему базы и интеграцию с LLM.',
+      en: 'Built a platform to review homework automatically and give students feedback. I implemented the API, authentication, database schema, and LLM integration.',
+    },
+    stack: ['FastAPI', 'React', 'PostgreSQL', 'OpenAI API'],
+    links: ['https://github.com/Cowspump/studyhubai_v2'],
   },
-  stack: [], // TODO: Add verified technologies used by TeleRemont.
-  links: ['https://teleremont.online'],
-}]
+]

@@ -1,4 +1,5 @@
 import { useLocale } from '../i18n'
+import { experience } from '../content/experience'
 import { profile } from '../content/profile'
 import { projects } from '../content/projects'
 import { contacts } from '../content/contacts'
@@ -17,6 +18,14 @@ export function AboutContent() {
           ? <ul>{profile.subjects.map(subject => <li key={subject.name.en}><strong>{subject.name[lang]}</strong> · {subject.description[lang]}</li>)}</ul>
           : t('pending')}</dd>
       </dl>
+    </section>
+    <section>
+      <h2>{t('experience')}</h2>
+      <ul className="experience-list">{experience.map(item => <li key={item.organization.en}>
+        <h3>{item.organization[lang]}</h3>
+        <p className="project-role">{item.role[lang]}</p>
+        <p>{item.description[lang]}</p>
+      </li>)}</ul>
     </section>
     {(['interests', 'achievements', 'activities'] as const).map(key => <section key={key}>
       <h2>{t(key)}</h2>

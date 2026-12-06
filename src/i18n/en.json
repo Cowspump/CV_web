@@ -12,8 +12,8 @@
   "skip": "Skip to content",
   "name": "Alikhan",
   "location": "Kazakhstan · KBTU",
-  "role": "Full-stack developer",
-  "bio": "I’m a KBTU student and the CEO and developer of TeleRemont.",
+  "role": "Backend and AI developer",
+  "bio": "I study at KBTU. I founded, built, and sold the TeleRemont CRM.",
   "tech": "Technologies and tools",
   "open": "Open project",
   "pending": "Details pending publication.",
@@ -58,5 +58,16 @@
   "navigation": "Main navigation",
   "less": "Less",
   "more": "More",
-  "daily": "Submissions by day"
+  "daily": "Submissions by day",
+  "firstName": "Alikhan",
+  "lastName": "Moldabayev",
+  "focusArea": "Focus",
+  "backendAi": "Backend and AI",
+  "skills": "Skills",
+  "mainStack": "Python · FastAPI",
+  "discover": "Discover",
+  "portfolioHero": "Alikhan Moldabayev’s portfolio",
+  "mossAlt": "Moss growing over lichen-covered stones",
+  "groveAlt": "Moss-covered rocks in a misty grove",
+  "experience": "Experience"
 }

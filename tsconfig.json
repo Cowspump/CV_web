@@ -1,1 +1,1 @@
-{"compilerOptions":{"target":"ES2022","lib":["ES2022","DOM","DOM.Iterable"],"jsx":"react-jsx","module":"ESNext","moduleResolution":"Bundler","strict":true,"noEmit":true,"resolveJsonModule":true,"skipLibCheck":true,"types":["vite/client"]},"include":["src","tests","*.ts"]}
+{"compilerOptions":{"target":"ES2022","lib":["ES2022","DOM","DOM.Iterable"],"jsx":"react-jsx","module":"ESNext","moduleResolution":"Bundler","strict":true,"noEmit":true,"resolveJsonModule":true,"skipLibCheck":true,"types":["vite/client"]},"exclude":["src/shaders"],"include":["src","tests","*.ts"]}

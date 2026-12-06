@@ -1,6 +1,6 @@
 # Alikhan's portfolio
 
-A trilingual static portfolio for Alikhan, a KBTU student and the CEO and developer of TeleRemont. It includes public project and profile pages, LeetCode activity, and a timed typing lab with an interactive 3D keyboard.
+A trilingual static portfolio for Alikhan, a KBTU student and the founder and developer of TeleRemont. It includes a Living Green home hero, public project and profile pages, LeetCode activity, and a timed typing lab with an interactive 3D keyboard.
 
 ## Run and verify
 
@@ -32,6 +32,7 @@ npm audit
 | --- | --- |
 | `src/i18n/{kk,ru,en}.json` | UI copy and metadata text. Add every key to all three dictionaries. |
 | `src/content/profile.ts` | Major, school, completed subjects and descriptions, interests, achievements, and extracurriculars. Use the localized object shape. |
+| `src/content/experience.ts` | Public roles and descriptions in all three languages. |
 | `src/content/projects.ts` | TeleRemont's verified stack and additional projects. Use public HTTPS links. |
 | `src/content/contacts.ts` | A public email and HTTPS URLs for GitHub, LinkedIn, and Telegram. Blank values remain pending. |
 | `src/data/words/{kk,ru,en}.json` | Lowercase practice words accepted by each keyboard layout. |
@@ -44,7 +45,11 @@ The typing timer starts on the first typed character. WPM uses correctly positio
 
 ## Reuse and references
 
-The app's UI components, hero keycap, and marquee implementation are original to this repository. No components were taken from 21st.dev and no brand logos are bundled. The Kazakh key arrangement follows the public [Unicode CLDR Windows Kazakh layout](https://www.unicode.org/cldr/cldr-aux/charts/30/keyboards/layouts/kk.html). Runtime and tooling package licenses are available in the installed packages.
+The home uses the **Living Green** SylvaHero from ThreeUI Community 1.2.0. Its local HTML, Three.js runtime, two photographs, and Lexend font match the registered SHA-256 digests. The registered TypeScript and CSS files are preserved under `src/shaders` as upstream source references. The app bundles the published Community wrapper, which serves Living Green by default, and the package stylesheet. The localized headings, copy and link actions are applied by the portfolio inside the same-origin frame without editing the vendor files. Reduced motion and unavailable WebGL use the regular portfolio hero.
+
+ThreeUI Community source and photographs use the MIT license. Lexend uses SIL OFL 1.1. The local Three.js runtime retains its MIT notice. See [ThreeUI notices and checksums](docs/third-party/threeui/). Run `shasum -a 256 -c docs/third-party/threeui/sylva-hero.sha256` from the project root.
+
+The typing UI, fallback hero, and marquee implementation are original to this repository. No components were taken from 21st.dev and no brand logos are bundled. The Kazakh key arrangement follows the public [Unicode CLDR Windows Kazakh layout](https://www.unicode.org/cldr/cldr-aux/charts/30/keyboards/layouts/kk.html). Runtime and tooling package licenses are available in the installed packages.
 
 The original marquee source and usable visual previews of the Urja Srivastava and Sen references were unavailable during implementation. The original component's prop and interaction compatibility remains to be checked when its source is supplied. Oryzo was used as inspiration for an oversized interactive hero element.
 

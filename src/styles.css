@@ -48,7 +48,8 @@ p { max-width: 65ch; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
-.home-page { padding-top: clamp(2rem, 5vw, 5rem); }
+.home-page { padding-top: 0; }
+.home-fallback { padding-top: clamp(2rem, 5vw, 5rem); }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(10rem, 27%); align-items: center; gap: 1.5rem 2rem; }
 .hero-name { grid-column: 1 / -1; }
 .hero-location { color: var(--muted); margin-top: .45rem; }
@@ -156,3 +157,11 @@ p { max-width: 65ch; }
 .heat-month { fill: var(--ink); font-size: 9px; }
 .heat-legend { display: flex; align-items: center; gap: .25rem; font-size: .85rem; margin-block: .15rem .65rem; }
 .heat-legend span { width: .65rem; height: .65rem; background: var(--heat); border-radius: 2px; }
+
+.shader-frame { width: 100%; height: clamp(38rem, 62vw, 56rem); background: #242a21; }
+.shader-frame .landing-page-frame { width: 100%; height: 100%; }
+@media (max-width: 930px) {
+  .shader-frame { height: max(36rem, calc((100vw - 2rem) * 1625 / 760)); }
+}
+.experience-list { display: grid; gap: 1.5rem; }
+.experience-list h3 { font-size: 1.25rem; font-weight: 800; }
