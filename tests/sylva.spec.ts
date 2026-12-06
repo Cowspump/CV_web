@@ -5,7 +5,7 @@ test.use({
   launchOptions: { args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] },
 })
 
-test('Living Green renders locally and routes its localized native controls', async ({ page, isMobile }) => {
+test('Living Green renders locally and routes its localized native controls', async ({ page }) => {
   test.setTimeout(60_000)
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   const hasWebGL = await page.evaluate(() => Boolean(document.createElement('canvas').getContext('webgl2')))
@@ -20,6 +20,11 @@ test('Living Green renders locally and routes its localized native controls', as
   const iframe = page.locator('.shader-frame iframe')
   await expect(iframe).toHaveAttribute('src', '/landing-pages/inner-green-3d.html')
   const scene = iframe.contentFrame()
+  const bounds = await iframe.boundingBox()
+  const viewport = page.viewportSize()!
+  expect(bounds?.x).toBe(0)
+  expect(bounds?.width).toBe(viewport.width)
+  expect((bounds?.y ?? 0) + (bounds?.height ?? 0)).toBeCloseTo(viewport.height, 0)
   await expect(scene.getByRole('heading', { level: 1 })).toContainText('Moldabayev', { timeout: 20_000 })
   await expect(scene.locator('canvas#scene')).toBeVisible()
   const image = await page.request.get('/landing-pages/inner-green-assets/card-ethos.jpg')
@@ -33,13 +38,17 @@ test('Living Green renders locally and routes its localized native controls', as
   await expect(scene.locator('html')).toHaveAttribute('lang', 'kk')
   await expect(scene.getByRole('heading', { level: 1 })).toContainText('Молдабаев')
 
-  if (isMobile) {
-    const bounds = await iframe.boundingBox()
-    expect(bounds!.width).toBeLessThanOrEqual(page.viewportSize()!.width)
-  }
-  await scene.locator('.liquid-button--explore').focus()
-  await expect(scene.locator('.liquid-button--explore')).toBeFocused()
-  await scene.locator('.liquid-button--explore').press('Enter')
+  const dockLink = scene.getByRole('link', { name: 'Жобалар' })
+  await expect(dockLink).toBeVisible()
+  await expect(dockLink).toHaveCSS('clip-path', 'none')
+
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+  const stickyHeader = page.getByRole('banner')
+  await expect(stickyHeader.getByRole('link', { name: 'Жобалар' })).toBeInViewport()
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await dockLink.focus()
+  await expect(dockLink).toBeFocused()
+  await dockLink.click({ timeout: 15_000 })
   await expect(page).toHaveURL(/\/projects$/)
   await expect(page.getByRole('heading', { name: 'StudyHub AI' })).toBeVisible({ timeout: 20_000 })
 })

@@ -8,6 +8,7 @@ import { useLocale, type MessageKey } from '../i18n'
 // The pinned Community wrapper serves Living Green as its only Sylva variant.
 const SylvaHero = PublishedSylvaHero as ComponentType<ComponentProps<typeof PublishedSylvaHero> & { variant: 'living-green' }>
 const source = '/landing-pages/inner-green-3d.html'
+const dockStyleId = 'portfolio-dock-style'
 const controls: [selector: string, label: MessageKey, destination: string][] = [
   ['.dock-mark', 'home', '/'],
   ['.dock-item:nth-child(2)', 'home', '/'],
@@ -59,6 +60,16 @@ export default function SylvaPortfolioHero({ fallback }: { fallback: ReactNode }
     doc.title = t('name')
     frame.setAttribute('title', t('portfolioHero'))
     doc.querySelector('nav')?.setAttribute('aria-label', t('navigation'))
+    if (!doc.getElementById(dockStyleId)) {
+      const style = doc.createElement('style')
+      style.id = dockStyleId
+      style.textContent = `
+        .dock-wrap { position: fixed; }
+        .js .dock { opacity: 1 !important; }
+        .js .dock-item { clip-path: none !important; }
+      `
+      doc.head.append(style)
+    }
 
     for (const [selector, key] of copy) {
       const element = doc.querySelector(selector)
