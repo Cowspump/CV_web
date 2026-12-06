@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useLayoutEffect, useState, type ReactNode } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router'
 import { LanguageSwitcher, useLocale, type MessageKey } from './i18n'
 import { Home } from './pages/Home'
@@ -13,6 +13,8 @@ export function Page({ title, children }: { title: MessageKey; children?: ReactN
   const { t } = useLocale()
   return <article className="page"><h1>{t(title)}</h1>{children}</article>
 }
+
+const Typing = lazy(() => import('./pages/Typing'))
 
 const contents = { about: AboutContent, projects: ProjectsContent, contact: ContactContent, privacy: PrivacyContent }
 
@@ -55,7 +57,7 @@ export function App() {
     <main id="main" tabIndex={-1}>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/typing" element={<Page title="typing" />} />
+        <Route path="/typing" element={<Page title="typing"><Suspense fallback={<p role="status">{t('loading')}</p>}><Typing /></Suspense></Page>} />
         {Object.entries(contents).map(([path, Content]) => <Route key={path} path={`/${path}`} element={<Page title={path as keyof typeof contents}><Content /></Page>} />)}
         <Route path="*" element={<Page title="missing"><Link to="/">{t('back')}</Link></Page>} />
       </Routes>

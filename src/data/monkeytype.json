@@ -1,0 +1,6 @@
+{
+  "_note": "TODO: Replace nulls with verified values from the public cowspump profile.",
+  "bestWpm": { "15": null, "30": null, "60": null },
+  "accuracy": null,
+  "testsCompleted": null
+}

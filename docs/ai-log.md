@@ -14,3 +14,6 @@ Codex added localized education, projects, contact and privacy pages with editab
 
 ## 2026-12-06 · Phase 4 · LeetCode
 Codex queried the public endpoint successfully and committed a verified fallback snapshot. The build writes an ignored refresh file, and the client includes the data in its static bundle. Unknown annual unique-solve counts use a dated manual field because submission counts include repeat attempts. Lint, three unit tests and the build passed.
+
+## 2026-12-06 · Phase 5 · Typing lab
+Codex built a localized timer, scoring, device-local records, the 2D keyboard, and a lazy fiber/drei scene. It added the manual Monkeytype snapshot and used the Unicode CLDR Windows Kazakh layout to check legends. Lint, five unit tests and the build passed. Vite flagged the lazy Three.js chunk size.
