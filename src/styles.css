@@ -80,3 +80,16 @@ p { max-width: 65ch; }
   .hero-intro { grid-column: 1 / -1; grid-row: 2; }
   .hero-key { grid-column: 1 / -1; grid-row: 3; justify-self: end; width: 8rem; }
 }
+
+.editorial { max-width: 66rem; display: grid; gap: clamp(2.5rem, 7vw, 5.5rem); }
+.editorial p, .reading { font-size: clamp(1rem, 2.2vw, 1.25rem); line-height: 1.65; }
+.data-list { margin-top: 1.5rem; display: grid; grid-template-columns: minmax(8rem, 1fr) minmax(0, 2fr); gap: .8rem 1rem; }
+.data-list dt { font-weight: 750; }
+.data-list dd { color: var(--muted); overflow-wrap: anywhere; }
+.data-list a { color: var(--accent); text-decoration: underline; }
+.contact-list { max-width: 48rem; }
+.contact-list div { display: contents; }
+.featured-project { background: var(--surface); padding: clamp(1.25rem, 5vw, 4rem); }
+.featured-project h2 { font-size: clamp(2.5rem, 9vw, 7rem); }
+.project-role { font-weight: 750; margin-bottom: 1rem; }
+@media (max-width: 400px) { .data-list { grid-template-columns: minmax(6rem, 1fr) minmax(0, 1.5fr); } }

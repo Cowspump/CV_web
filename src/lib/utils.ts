@@ -12,3 +12,12 @@ export function readPreference(key: string) {
 export function writePreference(key: string, value: string) {
   try { localStorage.setItem(key, value) } catch { /* Storage can be unavailable. */ }
 }
+
+export function publicUrl(value: string) {
+  try {
+    const url = new URL(value)
+    return url.protocol === 'https:' && !url.username && !url.password ? url.href : null
+  } catch {
+    return null
+  }
+}

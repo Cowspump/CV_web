@@ -8,3 +8,6 @@ Codex scaffolded React, Vite, TypeScript, Tailwind, routes, theme and trilingual
 
 ## 2026-12-06 · Phase 2 · Home
 Codex used the design skill's name-led layout, built an interactive keycap linking to the typing test, and implemented a draggable SVG-path marquee with child-level hooks and a static reduced-motion state. The supplied source was unavailable, so the component API and behavior still require comparison. Lint, two unit tests and the build passed.
+
+## 2026-12-06 · Phase 3 · Portfolio content
+Codex added localized education, projects, contact and privacy pages with editable profile and link data. Missing owner details are pending publication. The contact page uses mailto when an address is supplied. Lint, two unit tests and the build passed.
