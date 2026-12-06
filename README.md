@@ -49,8 +49,8 @@ The home uses the **Living Green** SylvaHero from ThreeUI Community 1.2.0. Its l
 
 ThreeUI Community source and photographs use the MIT license. Lexend uses SIL OFL 1.1. The local Three.js runtime retains its MIT notice. See [ThreeUI notices and checksums](docs/third-party/threeui/). Run `shasum -a 256 -c docs/third-party/threeui/sylva-hero.sha256` from the project root.
 
-The typing UI, fallback hero, and marquee implementation are original to this repository. No components were taken from 21st.dev and no brand logos are bundled. The Kazakh key arrangement follows the public [Unicode CLDR Windows Kazakh layout](https://www.unicode.org/cldr/cldr-aux/charts/30/keyboards/layouts/kk.html). Runtime and tooling package licenses are available in the installed packages.
+The typing UI and fallback hero are original to this repository. The technology marquee adapts the React/Motion source supplied by the portfolio owner and uses original inline SVG pictograms. No components were taken from 21st.dev and no brand logos are bundled. The Kazakh key arrangement follows the public [Unicode CLDR Windows Kazakh layout](https://www.unicode.org/cldr/cldr-aux/charts/30/keyboards/layouts/kk.html). Runtime and tooling package licenses are available in the installed packages.
 
-The original marquee source and usable visual previews of the Urja Srivastava and Sen references were unavailable during implementation. The original component's prop and interaction compatibility remains to be checked when its source is supplied. Oryzo was used as inspiration for an oversized interactive hero element.
+Usable visual previews of the Urja Srivastava and Sen references were unavailable during the initial implementation. Oryzo was used as inspiration for an oversized interactive hero element.
 
 See [requirements](docs/requirements.md), [traceability](docs/traceability.md), and the [phase log](docs/ai-log.md) for evidence and remaining verification.

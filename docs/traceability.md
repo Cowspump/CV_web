@@ -10,7 +10,7 @@ Verified locally on 2026-12-06 with Node 24 and the production Vite build.
 | AC-04 | `tests/typing.test.ts` and Playwright “typing scores mistakes, shows a result, and persists the best” | Pass on desktop and mobile. Speed, accuracy, mistakes, expiry and record persistence. |
 | AC-05 | Playwright typing smoke in Pixel 7 emulation and reduced-motion desktop | Pass. Both contexts show and use the 2D fallback. |
 | AC-06 | Playwright mobile navigation and screenshot review at 390 px and 768 px | Pass. The chart scrolls within its own region at narrow widths. |
-| AC-07 | Playwright “the marquee can be paused and dragged” and code inspection of pointer hover | Pass. Pause and drag on desktop. The pointer hover path applies a speed multiplier. Original attachment compatibility is pending. |
+| AC-07 | Playwright “the marquee can be paused and dragged” and code inspection of pointer hover | Pass. Pause and drag on desktop. The pointer hover path applies a speed multiplier. The supplied source API is now used by the refactored component. |
 | AC-08 | Playwright “the 3D keyboard loads only in the desktop typing lab” and Chromium WebGL screenshot | Pass. The desktop route fetches and renders the lazy canvas, including visible Kazakh key legends. The mobile project skips this check by design. |
 
 ## Build and runtime checks

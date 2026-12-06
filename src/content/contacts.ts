@@ -1,6 +1,6 @@
 export const contacts: Record<'email' | 'GitHub' | 'LinkedIn' | 'Telegram', string | null> = {
-  email: null, // TODO: Add a public email address without mailto:.
+  email: 'moldababayevalikhan.se@gmail.com',
   GitHub: 'https://github.com/Cowspump',
-  LinkedIn: null, // TODO: Add the public HTTPS profile URL.
+  LinkedIn: 'https://www.linkedin.com/in/moldabayevalikhan/',
   Telegram: 'https://t.me/cowspump',
 }

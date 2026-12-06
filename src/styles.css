@@ -74,13 +74,16 @@ p { max-width: 65ch; }
 .primary { background: var(--accent); color: var(--accent-ink); }
 .secondary { background: var(--surface); }
 .technology { margin-top: clamp(4rem, 11vw, 9rem); }
-.svg-marquee { position: relative; height: 220px; overflow: hidden; touch-action: pan-y; user-select: none; }
+.svg-marquee { position: relative; height: 230px; overflow: hidden; touch-action: pan-y; user-select: none; background: var(--surface); }
 .svg-marquee[data-draggable="true"] { cursor: grab; }
 .svg-marquee[data-draggable="true"]:active { cursor: grabbing; }
-.svg-marquee svg { position: absolute; left: 50%; margin-left: -600px; overflow: visible; fill: none; stroke: var(--muted); stroke-opacity: .45; stroke-width: 1.5; }
-.svg-marquee ul { position: absolute; top: 0; left: 50%; margin-left: -600px; }
-.svg-marquee li { position: absolute; white-space: nowrap; }
-.tech-chip { padding: .45rem .9rem; background: var(--surface); border: 1px solid var(--muted); font-weight: 700; }
+.marquee-stage { position: relative; width: 100%; height: 100%; transform-origin: top left; }
+.technology .marquee-stage { position: absolute; left: 50%; width: 1200px; margin-left: -600px; }
+.marquee-track { position: absolute; inset: 0; overflow: visible; color: var(--accent); opacity: .45; stroke-width: 1.5; }
+.marquee-items { position: absolute; inset: 0; margin: 0; padding: 0; }
+.marquee-item { position: absolute; top: 0; left: 0; white-space: nowrap; }
+.tech-chip { display: inline-flex; align-items: center; gap: .5rem; padding: .55rem .8rem; background: var(--ground); border: 1px solid var(--muted); border-radius: 999px; font-weight: 700; line-height: 1; transform: scale(var(--marquee-chip-scale, 1)); }
+.tech-chip svg { flex: none; color: var(--accent); }
 .tech-static { display: flex; gap: .6rem; flex-wrap: wrap; }
 @media (max-width: 580px) {
   .hero { grid-template-columns: minmax(0, 1fr) minmax(0, .5fr); gap: 1.5rem 1rem; }
@@ -149,7 +152,7 @@ p { max-width: 65ch; }
 .monkey .data-list div { display: contents; }
 .monkey p { margin-bottom: .65rem; }
 @media (max-width: 830px) { .trainer-layout { grid-template-columns: minmax(0, 1fr); } }
-.marquee-control { font-size: .9rem; min-height: 44px; }
+.marquee-control { font-size: .9rem; min-height: 44px; margin-bottom: .65rem; }
 .preferences button, .preferences select { min-height: 44px; }
 
 .theme-icon { display: block; width: 1.05rem; aspect-ratio: 1; border: 2px solid currentColor; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }

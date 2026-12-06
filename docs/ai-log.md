@@ -28,3 +28,6 @@ Verification passed for lint, the static build, five unit tests, ten browser che
 
 ## 2026-12-06 · Full-screen Sylva navigation
 The user requested a full-screen hero and continually usable navigation. Codex made the hero fill the first viewport under the measured header, pinned the site navigation during page scroll, and kept the original dock visible immediately and fixed during scroll inside the scene. The presentation overrides live in the portfolio adapter. Browser checks cover viewport dimensions, localized dock interaction and the header after scrolling.
+
+## 2026-12-06 · Public contacts and technology marquee
+The owner supplied a public email, LinkedIn profile, and React/Motion marquee source. Codex wired the contact links, lifted the per-item hooks into a child component, applied the dynamic CSS properties without hooks in loops, and replaced random path IDs with React IDs. The technology chips use original inline SVGs. The existing pause, drag and reduced-motion behavior is retained. Chromium screenshots of the animated row were reviewed at widths of 1440 px and 390 px.
