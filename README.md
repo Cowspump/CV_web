@@ -56,3 +56,5 @@ The persistent menu adapts the Nimbus UI Waterline source supplied by the owner,
 Usable visual previews of the Urja Srivastava and Sen references were unavailable during the initial implementation. Oryzo was used as inspiration for an oversized interactive hero element.
 
 See [requirements](docs/requirements.md), [traceability](docs/traceability.md), and the [phase log](docs/ai-log.md) for evidence and remaining verification.
+
+The initial loading screen uses the [React Spinners RingLoader](https://www.npmjs.com/package/react-spinners), rendered at build time so it appears before the application script. Its [MIT notice](docs/third-party/react-spinners-MIT.txt) is included.

@@ -34,3 +34,6 @@ The owner supplied a public email, LinkedIn profile, and React/Motion marquee so
 
 ## 2026-12-06 · Waterline navigation and editorial project artwork
 The owner supplied Nimbus UI Waterline and asked for refreshed typography and project visuals with Awwwards as a reference. Codex reused the supplied shader and icon motion, connected the menu to the app router, and kept native links, a CSS drop, reduced motion, visibility checks and context-loss handling. The project pages and Sylva cards now share original TeleRemont and StudyHub illustrations. Manrope is self-hosted and the page introductions were revised in three languages. Chromium rendered the updates at 390, 768 and 1440 px. The visual inspector excludes SVG artwork from its photography count, and the published site uses the requested illustrations.
+
+## 2026-12-06 · Startup loading screen
+Codex used the MIT-licensed React Spinners RingLoader and rendered it into the static HTML at build time. It uses the URL or stored language and theme before React starts, and fades when the app mounts. Playwright verified the visible loader with the entry script deliberately held back, followed by removal after mount on desktop and mobile. Lint, unit tests and the static build passed.
