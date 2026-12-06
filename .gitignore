@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.idea/
+.venv/
+.taste-skill/
+.vercel/
+playwright-report/
+test-results/
+*.local
