@@ -1,6 +1,7 @@
 import { useLayoutEffect, useState, type ReactNode } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router'
 import { LanguageSwitcher, useLocale, type MessageKey } from './i18n'
+import { Home } from './pages/Home'
 import { cn, readPreference, writePreference } from './lib/utils'
 
 const navigation = [
@@ -50,7 +51,7 @@ export function App() {
     </header>
     <main id="main" tabIndex={-1}>
       <Routes>
-        {navigation.map(([path, title]) => <Route key={path} path={path} element={<Page title={title} />} />)}
+        {navigation.map(([path, title]) => <Route key={path} path={path} element={title === 'home' ? <Home /> : <Page title={title} />} />)}
         <Route path="/privacy" element={<Page title="privacy" />} />
         <Route path="*" element={<Page title="missing"><Link to="/">{t('back')}</Link></Page>} />
       </Routes>

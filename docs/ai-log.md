@@ -5,3 +5,6 @@ Codex inspected the repository and opened the design references. Oryzo's content
 
 ## 2026-12-06 · Phase 1 · Foundation
 Codex scaffolded React, Vite, TypeScript, Tailwind, routes, theme and trilingual JSON. It added the Vercel SPA rewrite and kept the pre-existing untracked Python file outside the commit. Lint, two unit tests and the static build passed.
+
+## 2026-12-06 · Phase 2 · Home
+Codex used the design skill's name-led layout, built an interactive keycap linking to the typing test, and implemented a draggable SVG-path marquee with child-level hooks and a static reduced-motion state. The supplied source was unavailable, so the component API and behavior still require comparison. Lint, two unit tests and the build passed.
